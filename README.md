@@ -2,7 +2,7 @@
 
 I made this while learning Python. I kept putting everything in one file, and then I could not read it later. This tool just points that out.
 
-Run it on a folder. It tells you which files do too much, and gives one idea for splitting them. It does not change your code.
+Run it on a folder. It tells you which files do too much, and gives one idea for splitting them. By default it does not change your code. Only `--split` writes new files, and it never touches the original.
 
 ## Use it
 
@@ -24,6 +24,17 @@ Install it if you want to use it anywhere:
 pip install .
 too-much-checker examples
 ```
+
+## Split a file for real
+
+```bash
+python -m too_much_checker --split examples/split_me.py --dry-run
+python -m too_much_checker --split examples/split_me.py
+```
+
+That makes a new folder `examples/split_me_split/` with two files: `split_me.py` (59 lines, OK) and `helpers.py` (65 lines, OK). The original `split_me.py` is not changed, and the new files print the same output as the old one.
+
+It only moves whole functions. It will not split one function in half, and it will not split a file with a class, or where the functions call each other across the split. If a kept function is still too long, it tells you to split that one by hand. `long.py` is an example of that: its big function is 112 lines, so splitting only moves the small helpers out.
 
 ## What you get
 
@@ -67,7 +78,7 @@ too-much-checker my_project --json > report.json
 too-much-checker my_project --exclude tests --exclude venv
 ```
 
-Full list: `--recursive`, `--max-lines`, `--max-function-lines`, `--max-functions`, `--max-line-length`, `--max-imports`, `--max-depth`, `--exclude`, `--json`, `--quiet`, `--version`, `--help`.
+Full list: `--recursive`, `--max-lines`, `--max-function-lines`, `--max-functions`, `--max-line-length`, `--max-imports`, `--max-depth`, `--exclude`, `--json`, `--quiet`, `--split`, `--dry-run`, `--version`, `--help`.
 
 Exit codes: 0 is OK, 1 means some files do too much, 2 means the folder was not found.
 
@@ -77,10 +88,10 @@ It finds the `.py` files, counts lines, functions, imports and nesting with `ast
 
 ## Files
 
-- `too_much_checker/` - the code: `cli.py`, `checks.py`, `functions.py`, `report.py`
+- `too_much_checker/` - the code: `cli.py`, `checks.py`, `functions.py`, `report.py`, `splitter.py`
 - `main.py` - old entry point, still works
-- `tests/test_checker.py` - 5 tests
-- `examples/` - `short.py` (OK), `long.py` and `messy.py` (TOO MUCH on purpose)
+- `tests/test_checker.py` - 5 tests, `tests/test_splitter.py` - 3 tests
+- `examples/` - `short.py` (OK), `long.py` and `messy.py` (TOO MUCH on purpose), `split_me.py` (made to be split)
 - `pyproject.toml` - install file
 - `.github/workflows/ci.yml` - runs the tests on Python 3.10, 3.11 and 3.12
 - `CHANGELOG.md`, `CONTRIBUTING.md`, `PLAN.md`, `LICENSE`
@@ -97,7 +108,7 @@ That last one should say OK. If the tool fails its own check, something is wrong
 
 ## Changes
 
-See `CHANGELOG.md`. Current version is 2.0.1.
+See `CHANGELOG.md`. Current version is 2.1.0.
 
 ## License
 

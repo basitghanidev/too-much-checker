@@ -2,6 +2,23 @@
 
 All big changes to too-much-checker are listed here.
 
+## 2.1.0 - 2026-12-03
+
+Auto-split. The tool can now split a file for you, only when you ask.
+
+Added:
+- `--split` : `python -m too_much_checker --split myfile.py` moves whole functions into `helpers.py` in a new folder `myfile_split/`, and keeps the first few functions in `myfile.py`. The original file is never changed.
+- `--dry-run` : with `--split`, shows the plan only and writes nothing.
+- New file `too_much_checker/splitter.py` (100 lines, passes its own check).
+- New example `examples/split_me.py` (7 small functions, 121 lines) and 3 new tests in `tests/test_splitter.py`. Total tests now 8, all pass.
+
+Limits, in plain words:
+- It only moves whole top-level functions. It never cuts one function in half.
+- It will not split a file with a class, with the same function name twice, or where the moved functions call the kept ones or use a top-level variable.
+- If a kept function is still over 30 lines, it says so. That one you still split by hand.
+- It only imports the moved functions that the main file really uses, so the new files pass the unused-import check.
+- If the split folder already exists, it stops and asks you to delete it first.
+
 ## 2.0.1 - 2026-12-03
 
 CI fix. No new checks.

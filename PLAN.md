@@ -1,4 +1,4 @@
-# Plan used to build too-much-checker, version 2.0.0
+# Plan used to build too-much-checker, version 2.1.0
 
 ## Version 1, in short
 
@@ -46,3 +46,7 @@ README.md with badges, tables and examples. CHANGELOG.md. CONTRIBUTING.md. .giti
 ### 8. Test it
 
 Run the tests, run the tool on examples, run the tool on too_much_checker. All must pass, except examples, which must show long.py and messy.py as TOO MUCH.
+
+## Version 2.1, auto-split
+
+New file `too_much_checker/splitter.py`. `--split myfile.py` moves whole top-level functions to `helpers.py` in a new `myfile_split/` folder. It keeps the first 3 functions in the main file (tries 2, then 1, if the moved ones call the kept ones). It never changes the original file, never splits one function in half, and refuses files with a class, duplicate names, or functions that use a top-level variable. It only imports the moved functions the main file really uses. `--dry-run` shows the plan and writes nothing. New example `examples/split_me.py` and 3 tests in `tests/test_splitter.py`. CI also runs a dry run, a real split, and checks the split folder, then deletes it.
