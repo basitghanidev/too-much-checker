@@ -25,3 +25,9 @@ jobs:
           fi
       - name: Check the tool itself (it must pass its own check)
         run: python -m too_much_checker too_much_checker
+      - name: Check auto-split (dry run, then real split)
+        run: |
+          python -m too_much_checker --split examples/split_me.py --dry-run
+          python -m too_much_checker --split examples/split_me.py
+          python -m too_much_checker examples/split_me_split
+          rm -rf examples/split_me_split
