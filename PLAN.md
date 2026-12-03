@@ -1,55 +1,48 @@
-# Plan used to build too-much-checker
+# Plan used to build too-much-checker, version 2.0.0
 
-This is the plan that was used. The tool is now built in full.
+## Version 1, in short
 
-## Step 1 - Ask for a folder
+One file, main.py, with 3 checks: file too long, function too long, too many functions. Tested on examples/short.py and examples/long.py.
 
-Ask the user to type a folder name with input().
-If the folder is given on the command line, use that.
-If the user presses Enter, use the current folder.
+## Version 2, professional version
 
-## Step 2 - Find the Python files
+The goal was simple: make it like professional people do it, add more checks, and keep it easy to read.
 
-Look inside that folder. Keep only the files that end with .py.
-Use os.listdir. Sort the list so the report is in order.
+### 1. Split the code
 
-## Step 3 - Count lines in each file
+One big file is the exact problem this tool finds. So v2 splits the code into small files, each less than 100 lines, each with 5 functions or less:
 
-Open each file, read all the lines, count them with len().
+- `too_much_checker/cli.py` - options and running the tool
+- `too_much_checker/checks.py` - file checks
+- `too_much_checker/functions.py` - function checks
+- `too_much_checker/report.py` - human and JSON output
+- `main.py` - thin wrapper, so old use still works
 
-## Step 4 - Say TOO MUCH or OK
+### 2. Add 6 new checks
 
-Use if and else.
-If lines are more than 100, print TOO MUCH.
-If lines are 100 or less, print OK.
+Old checks, kept: file length, function length, function count.
+New checks: very long lines, unused imports, too many imports, deep nesting, duplicate function names, long file with no functions. Total is 9 checks.
 
-## Step 5 - Check functions too
+### 3. Add real command line options
 
-Read the file with ast.parse.
-Count the functions. If there are more than 5, say it does too many jobs.
-For each function, count its lines. If a function has more than 30 lines, say it is too long.
+Use argparse. Add --recursive, --exclude, --json, --quiet, --version, and --max-lines, --max-function-lines, --max-functions, --max-line-length, --max-imports, --max-depth. Exit codes: 0 OK, 1 TOO MUCH, 2 folder not found.
 
-## Step 6 - Give a split idea
+### 4. Add tests
 
-When a file is TOO MUCH, print one plain idea.
-Example: put the maths in one file and the printing in another file.
+tests/test_checker.py, 5 tests, only Python's own unittest, no outside library. Run with python -m unittest discover -s tests -v.
 
-## Step 7 - Test it
+### 5. Add CI
 
-Run this command:
+.github/workflows/ci.yml runs the tests on Python 3.9, 3.10, 3.11 and 3.12, then runs the tool on examples and on itself. The tool must pass its own check.
 
-```
-python main.py examples
-```
+### 6. Add install file
 
-You should see short.py as OK and long.py as TOO MUCH.
+pyproject.toml makes the command too-much-checker. Install with pip install .
 
-## Step 8 - Publish
+### 7. Add professional files
 
-1. Create a public repo on GitHub named too-much-checker.
-2. Upload README.md, PLAN.md, main.py, LICENSE, and the examples folder.
-3. Add one line in the repo description: A small tool that tells Python beginners when one file does too much.
+README.md with badges, tables and examples. CHANGELOG.md. CONTRIBUTING.md. .gitignore.
 
-## What is not in version 1
+### 8. Test it
 
-No auto fix. No AI. No other checks. Keep it to one problem only.
+Run the tests, run the tool on examples, run the tool on too_much_checker. All must pass, except examples, which must show long.py and messy.py as TOO MUCH.
