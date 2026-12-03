@@ -1,6 +1,6 @@
 # too-much-checker
 
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![CI](https://github.com/basitghanidev/too-much-checker/actions/workflows/ci.yml/badge.svg)](https://github.com/basitghanidev/too-much-checker/actions/workflows/ci.yml)
 
@@ -14,7 +14,7 @@ Other tools give hard errors. This tool gives a plain message, like a teacher wo
 
 ## Quick start
 
-You need Python 3.9 or newer. No other install. No internet. No login.
+You need Python 3.10 or newer. No other install. No internet. No login.
 
 ```bash
 python -m too_much_checker examples
@@ -133,7 +133,7 @@ No code is changed. No file is sent anywhere. Everything runs on your computer.
 | `too_much_checker/checks.py` | File checks: length, long lines, imports |
 | `too_much_checker/functions.py` | Function checks: length, count, nesting, duplicates |
 | `too_much_checker/report.py` | Human report and JSON report |
-| `too_much_checker/__init__.py` | Version number, 2.0.0 |
+| `too_much_checker/__init__.py` | Version number, 2.0.1 |
 | `too_much_checker/__main__.py` | Lets you run `python -m too_much_checker` |
 | `main.py` | Thin wrapper, so `python main.py` still works |
 | `tests/test_checker.py` | 5 tests, run with `python -m unittest discover -s tests` |
@@ -141,7 +141,7 @@ No code is changed. No file is sent anywhere. Everything runs on your computer.
 | `examples/long.py` | Long test file, should say TOO MUCH |
 | `examples/messy.py` | Messy test file, should say TOO MUCH for many reasons |
 | `pyproject.toml` | Install file, makes the `too-much-checker` command |
-| `.github/workflows/ci.yml` | Tests the tool on Python 3.9, 3.10, 3.11 and 3.12 |
+| `.github/workflows/ci.yml` | Tests the tool on Python 3.10, 3.11 and 3.12 |
 | `CHANGELOG.md` | What changed in each version |
 | `CONTRIBUTING.md` | How to help, how to add a new check |
 | `PLAN.md` | The plan used to build it |
@@ -163,7 +163,7 @@ Read `CONTRIBUTING.md`. The rules are simple: no outside libraries, each file le
 
 ## Changelog
 
-See `CHANGELOG.md`. Version 2.0.0 added 6 new checks, JSON output, recursive search, tests, CI and a real package. Version 1.0.0 had only 3 checks in one file.
+See `CHANGELOG.md`. Version 2.0.1 fixed the CI: Python 3.9 was removed, and the examples check now expects TOO MUCH. Version 2.0.0 added 6 new checks, JSON output, recursive search, tests, CI and a real package. Version 1.0.0 had only 3 checks in one file.
 
 ## License
 

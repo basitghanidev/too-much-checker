@@ -33,7 +33,7 @@ tests/test_checker.py, 5 tests, only Python's own unittest, no outside library. 
 
 ### 5. Add CI
 
-.github/workflows/ci.yml runs the tests on Python 3.9, 3.10, 3.11 and 3.12, then runs the tool on examples and on itself. The tool must pass its own check.
+.github/workflows/ci.yml runs the tests on Python 3.10, 3.11 and 3.12, then runs the tool on examples (long files must be flagged as TOO MUCH, so exit code 1 is expected there) and on itself. The tool must pass its own check.
 
 ### 6. Add install file
 

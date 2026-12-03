@@ -2,6 +2,14 @@
 
 All big changes to too-much-checker are listed here.
 
+## 2.0.1 - 2026-12-03
+
+CI fix. No new checks.
+
+Fixed:
+- Removed Python 3.9 from CI. It is not available on the new Ubuntu runner, so that job could not run. CI now tests Python 3.10, 3.11 and 3.12. Minimum Python is now 3.10 in pyproject.toml and README.
+- Fixed the examples step in CI. The examples folder has long.py and messy.py on purpose, so the tool exits with code 1 there. CI now expects that: it fails only if examples pass. The tool itself must still pass its own check with exit code 0.
+
 ## 2.0.0 - 2026-12-03
 
 Professional version. The tool is now a real package, not one file.
