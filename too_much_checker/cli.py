@@ -9,6 +9,7 @@ from . import __version__
 from .checks import check_file, read_lines
 from .functions import check_functions
 from .report import print_human, print_json, print_summary
+from .splitter import split_file
 
 SKIP_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules"}
 
@@ -29,6 +30,10 @@ def parse_args(argv=None):
                    help="folder or file name to skip, can be used many times")
     p.add_argument("--json", action="store_true", help="print JSON, not text")
     p.add_argument("--quiet", action="store_true", help="print problems only")
+    p.add_argument("--split", action="store_true",
+                   help="split one file into two files, in a new folder")
+    p.add_argument("--dry-run", action="store_true",
+                   help="with --split, show the plan only, write nothing")
     p.add_argument("--version", action="version", version="%(prog)s " + __version__)
     return p.parse_args(argv)
 
@@ -58,6 +63,8 @@ def check_one(path, limits):
 
 def main(argv=None):
     args = parse_args(argv)
+    if args.split:
+        return split_file(args.folder, dry_run=args.dry_run)
     if not os.path.isdir(args.folder):
         print(f"I cannot find this folder: {args.folder}")
         return 2
