@@ -1,0 +1,121 @@
+"""A file made to be split. 7 small functions, too many for one file."""
+
+def part1():
+    print("part 1 step 1")
+    print("part 1 step 2")
+    print("part 1 step 3")
+    print("part 1 step 4")
+    print("part 1 step 5")
+    print("part 1 step 6")
+    print("part 1 step 7")
+    print("part 1 step 8")
+    print("part 1 step 9")
+    print("part 1 step 10")
+    print("part 1 step 11")
+    print("part 1 step 12")
+    print("part 1 step 13")
+    return 1
+
+def part2():
+    print("part 2 step 1")
+    print("part 2 step 2")
+    print("part 2 step 3")
+    print("part 2 step 4")
+    print("part 2 step 5")
+    print("part 2 step 6")
+    print("part 2 step 7")
+    print("part 2 step 8")
+    print("part 2 step 9")
+    print("part 2 step 10")
+    print("part 2 step 11")
+    print("part 2 step 12")
+    print("part 2 step 13")
+    return 2
+
+def part3():
+    print("part 3 step 1")
+    print("part 3 step 2")
+    print("part 3 step 3")
+    print("part 3 step 4")
+    print("part 3 step 5")
+    print("part 3 step 6")
+    print("part 3 step 7")
+    print("part 3 step 8")
+    print("part 3 step 9")
+    print("part 3 step 10")
+    print("part 3 step 11")
+    print("part 3 step 12")
+    print("part 3 step 13")
+    return 3
+
+def part4():
+    print("part 4 step 1")
+    print("part 4 step 2")
+    print("part 4 step 3")
+    print("part 4 step 4")
+    print("part 4 step 5")
+    print("part 4 step 6")
+    print("part 4 step 7")
+    print("part 4 step 8")
+    print("part 4 step 9")
+    print("part 4 step 10")
+    print("part 4 step 11")
+    print("part 4 step 12")
+    print("part 4 step 13")
+    return 4
+
+def part5():
+    print("part 5 step 1")
+    print("part 5 step 2")
+    print("part 5 step 3")
+    print("part 5 step 4")
+    print("part 5 step 5")
+    print("part 5 step 6")
+    print("part 5 step 7")
+    print("part 5 step 8")
+    print("part 5 step 9")
+    print("part 5 step 10")
+    print("part 5 step 11")
+    print("part 5 step 12")
+    print("part 5 step 13")
+    return 5
+
+def part6():
+    print("part 6 step 1")
+    print("part 6 step 2")
+    print("part 6 step 3")
+    print("part 6 step 4")
+    print("part 6 step 5")
+    print("part 6 step 6")
+    print("part 6 step 7")
+    print("part 6 step 8")
+    print("part 6 step 9")
+    print("part 6 step 10")
+    print("part 6 step 11")
+    print("part 6 step 12")
+    print("part 6 step 13")
+    return 6
+
+def part7():
+    print("part 7 step 1")
+    print("part 7 step 2")
+    print("part 7 step 3")
+    print("part 7 step 4")
+    print("part 7 step 5")
+    print("part 7 step 6")
+    print("part 7 step 7")
+    print("part 7 step 8")
+    print("part 7 step 9")
+    print("part 7 step 10")
+    print("part 7 step 11")
+    print("part 7 step 12")
+    print("part 7 step 13")
+    return 7
+
+part1()
+part2()
+part3()
+part4()
+part5()
+part6()
+part7()
